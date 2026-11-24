@@ -380,23 +380,25 @@ html[data-theme="dark"] .search-box {
   .detail-panel { left: 12px; bottom: 12px; width: min(320px, calc(100vw - 24px)); }
   .gallery-content { inset: 2vh 3vw; }
 
-  .detail-panel {
-    overflow: visible;
+.detail-panel {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 55vh;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
+
   .detail-image-mobile {
-    display: block;
-    position: absolute;
-    left: 0;
-    bottom: 100%;
-
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
-
-    object-fit: cover;
-    border: 1px solid var(--cream);
-    box-sizing: border-box;
-  }
+  display: block;
+  position: static;
+  width: calc(100% + 48px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -24px -24px 16px;
+  border: 1px solid var(--cream);
+  box-sizing: border-box;
+}
 }
 
 @media (max-width: 390px) {
