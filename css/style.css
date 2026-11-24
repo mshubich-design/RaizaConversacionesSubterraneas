@@ -1,7 +1,14 @@
 /* RAIZA · style.css Barra superior (layout) idéntica a la del home (index.html). */
 
-/* tipografía del layout */
+/* tipografía del layout 
 @font-face{font-family:"RZ Display";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/display-700.woff) format("woff")}
+*/
+
+@font-face {
+  font-family: "Raiza";
+  src: url("../") format("woff2"),
+       url("../fonts/RaizaBold.ttf") format("truetype");
+}
 
 /* colores del layout */
 @property --bar{syntax:"<color>";inherits:true;initial-value:#738d66}
@@ -13,7 +20,7 @@
   --bar:#738d66; --barink:#0f231a; --btn:#0f231a; --btnink:#f4f0e5;
   --u:min(calc(100vw / 1068),1.8px);      
   --nav-h:calc(54.5 * var(--u));          
-  --f-display:"RZ Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-display: "Raiza", sans-serif;
   transition:--bar .7s ease,--barink .7s ease,--btn .7s ease,--btnink .7s ease;
 }
 :root[data-theme="dark"]{--btn:#f4f0e5;--btnink:#0f231a}

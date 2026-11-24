@@ -3,8 +3,8 @@
     --color-oscuro:#0f231a;
     --color-acento:#738d64;
 
-    --txt-body:Helvetica, sans-serif;
-    --txt-titulo: "Rz display", sans-serif;
+    --txt-body:"ConversacionSubterranea", sans-serif;
+    --txt-titulo: "Raiza", sans-serif;
 
     --font-size-name:40pt;
     --font-size-sub: 17pt;
@@ -26,6 +26,17 @@ html[data-theme="dark"] {
 html, body { width: 100%; min-height: 100%; margin: 0; }
 html, body { background: var(--color-claro); transition: background-color .5s ease; }
 
+@font-face {
+  font-family: "ConversacionSubterranea";
+  src: url("../fonts/ConversacionSubterranea.woff2") format("woff2"),
+       url("../fonts/ConversacionSubterranea.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Raiza";
+  src: url("../fonts/RaizaBold.woff2") format("woff2"),
+       url("../fonts/RaizaBold.ttf") format("truetype");
+}
 
 h2{
     font-family: var(--txt-titulo);
@@ -56,6 +67,7 @@ p{
 .grid{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
     gap: 20px;
     align-items: start;
     width: 100%;
@@ -72,7 +84,7 @@ p{
     overflow: hidden;
     cursor: pointer;
     background: rgba(0,0,0,0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, grid-column 0.25s ease, grid-row 0.25s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;    
     grid-row: span 1;
 }
 

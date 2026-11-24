@@ -4,17 +4,60 @@ const imagenes = Array.from(document.querySelectorAll('.imagen'));
 const tarjetas = Array.from(document.querySelectorAll('.tarjeta-hongo'));
 
 let activeImagen = null;
+let activeGridPosition = null;
 
 function resetActiveCard() {
-    const imagenActiva = document.querySelector('.imagen--gigante');
-    if (!imagenActiva) return;
+    if (!activeImagen) return;
 
-    imagenActiva.classList.remove('imagen--gigante');
-    const tarjetaActiva = imagenActiva.querySelector('.tarjeta-hongo');
+    activeImagen.classList.remove('imagen--gigante');
+
+    const tarjetaActiva = activeImagen.querySelector('.tarjeta-hongo');
+
     if (tarjetaActiva) {
         tarjetaActiva.classList.add('oculto');
         contenedorTarjetas.appendChild(tarjetaActiva);
     }
+
+    // Limpiar inmediatamente las posiciones anteriores
+    const items = Array.from(grid.children).filter(
+        node => node.classList && node.classList.contains('imagen')
+    );
+
+    items.forEach(item => {
+        item.style.gridColumn = '';
+        item.style.gridRow = '';
+    });
+
+    activeImagen = null;
+    activeGridPosition = null;
+}
+
+function getGridPosition(imagen) {
+    const items = Array.from(grid.children).filter(
+        node => node.classList && node.classList.contains('imagen')
+    );
+
+    const posicionesX = [...new Set(
+        items.map(item => Math.round(item.getBoundingClientRect().left))
+    )].sort((a, b) => a - b);
+
+    const posicionesY = [...new Set(
+        items.map(item => Math.round(item.getBoundingClientRect().top))
+    )].sort((a, b) => a - b);
+
+    const rect = imagen.getBoundingClientRect();
+
+    const columnas = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+
+    let columna = posicionesX.findIndex(x => Math.abs(x - rect.left) < 2) + 1;
+    const fila = posicionesY.findIndex(y => Math.abs(y - rect.top) < 2) + 1;
+
+    // Evita que la imagen ampliada se salga de las columnas
+    if (columna >= columnas) {
+        columna = columnas - 1;
+    }
+
+    return { fila, columna };
 }
 
 function updateGridLayout() {
@@ -26,64 +69,81 @@ function updateGridLayout() {
 
     requestAnimationFrame(() => {
 
-        /* Limpiar estilos puestos directamente por JavaScript */
+        // Limpiar posiciones anteriores
         items.forEach(item => {
             item.style.gridColumn = '';
             item.style.gridRow = '';
         });
 
-        if (activeImagen) {
+        if (activeImagen && activeGridPosition) {
 
-            /* CELULAR: 1 columna × 2 filas */
+            // CELULAR: una columna
             if (window.innerWidth <= 480) {
                 activeImagen.style.gridColumn = '1';
                 activeImagen.style.gridRow = 'span 2';
             }
 
-            /* TABLET PEQUEÑA / REGULAR: 2 columnas × 2 filas */
-            else if (window.innerWidth <= 900) {
-                activeImagen.style.gridColumn = 'span 2';
-                activeImagen.style.gridRow = 'span 2';
-            }
-
-            /* TABLET GRANDE Y COMPUTADORA: 2 columnas × 2 filas */
+            // TABLET Y COMPUTADORA
             else {
-                activeImagen.style.gridColumn = 'span 2';
-                activeImagen.style.gridRow = 'span 2';
+                activeImagen.style.gridColumn =
+                    `${activeGridPosition.columna} / span 2`;
+
+                activeImagen.style.gridRow =
+                    `${activeGridPosition.fila} / span 2`;
             }
         }
     });
 }
 
 imagenes.forEach(imagen => {
-    imagen.addEventListener('click', () => {
-        const idHongo = imagen.dataset.hongo;
-        const tarjetaHongo = tarjetas.find(tarjeta => tarjeta.dataset.hongo === idHongo);
 
-        if (activeImagen && activeImagen !== imagen) {
+    imagen.addEventListener('click', () => {
+
+        const idHongo = imagen.dataset.hongo;
+
+        const tarjetaHongo = tarjetas.find(
+            tarjeta => tarjeta.dataset.hongo === idHongo
+        );
+
+        // Si presionas la misma imagen, cerrar
+        if (activeImagen === imagen) {
+            resetActiveCard();
+            updateGridLayout();
+            return;
+        }
+
+        // Comprobar si hay una tarjeta abierta
+        const habiaTarjetaAbierta = activeImagen !== null;
+
+        // Cerrar la tarjeta anterior
+        if (habiaTarjetaAbierta) {
             resetActiveCard();
         }
 
-        const estaActiva = imagen.classList.contains('imagen--gigante');
+        // Esperar a que termine de reorganizarse la retícula
+        setTimeout(() => {
 
-        if (estaActiva) {
-            imagen.classList.remove('imagen--gigante');
-            if (tarjetaHongo) {
-                tarjetaHongo.classList.add('oculto');
-                contenedorTarjetas.appendChild(tarjetaHongo);
-            }
-            activeImagen = null;
-        } else {
-            imagen.classList.add('imagen--gigante');
-            if (tarjetaHongo) {
-                tarjetaHongo.classList.remove('oculto');
-                imagen.appendChild(tarjetaHongo);
-            }
-            activeImagen = imagen;
-        }
+            requestAnimationFrame(() => {
 
-        updateGridLayout();
+                activeGridPosition = getGridPosition(imagen);
+
+                imagen.classList.add('imagen--gigante');
+
+                if (tarjetaHongo) {
+                    tarjetaHongo.classList.remove('oculto');
+                    imagen.appendChild(tarjetaHongo);
+                }
+
+                activeImagen = imagen;
+
+                updateGridLayout();
+
+            });
+
+        }, habiaTarjetaAbierta ? 250 : 0);
+
     });
+
 });
 
 function setupTheme() {

@@ -13,11 +13,23 @@
   --cream:#f4f0e5; --green0:#738d66; --deep:#0f231a;
   --bg:var(--cream); --ink:var(--deep); --green:var(--green0); --rule:var(--deep); --bar:var(--green0); --barink:var(--deep); --btn:var(--deep); --btnink:var(--cream);
   --u:min(calc(100vw / 1068),1.8px);          /* 1u = 1px del diseño de 1068 px */
-  --f-display:"RZ Display","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-text:"RZ Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-display:"Raiza",sans-serif;
+  --f-text:"ConversacionSubterranea",sans-serif;
   transition:--bg .7s ease,--ink .7s ease,--green .7s ease,--rule .7s ease,--bar .7s ease,--barink .7s ease,--btn .7s ease,--btnink .7s ease;
 }
 :root[data-theme="dark"]{--bg:var(--deep);--ink:var(--cream);--rule:var(--cream);--btn:var(--cream);--btnink:var(--deep)}
+
+@font-face {
+  font-family: "ConversacionSubterranea";
+  src: url("../fonts/ConversacionSubterranea.woff2") format("woff2"),
+       url("../fonts/ConversacionSubterranea.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Raiza";
+  src: url("../fonts/RaizaBold.woff2") format("woff2"),
+       url("../fonts/RaizaBold.ttf") format("truetype");
+}
 
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -64,7 +76,7 @@ a{color:inherit;text-decoration:none}
 .hongo path{fill:var(--ink)}
 .hongo:hover{transform:rotate(18deg) scale(1.06)}
 .hongo:focus-visible{outline:2px solid var(--green);outline-offset:6px}
-.hint{position:absolute;z-index:4;left:calc(408.5 * var(--u));bottom:calc(15 * var(--u));transform:translateX(-50%);display:flex;align-items:center;gap:max(6px,calc(11 * var(--u)));margin:0;padding:max(2px,calc(4 * var(--u))) 0;background:none;border:0;cursor:pointer;color:var(--ink);font-family:"RZ Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:max(8.5px,calc(12 * var(--u)));line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.hint{position:absolute;z-index:4;left:calc(408.5 * var(--u));bottom:calc(15 * var(--u));transform:translateX(-50%);display:flex;align-items:center;gap:max(6px,calc(11 * var(--u)));margin:0;padding:max(2px,calc(4 * var(--u))) 0;background:none;border:0;cursor:pointer;color:var(--ink);font-family:var(--f-text);font-weight:800;font-size:max(8.5px,calc(12 * var(--u)));line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .hint svg{display:block;width:max(9px,calc(14 * var(--u)));height:auto;overflow:visible;animation:hintBob 1.15s ease-in-out infinite}
 .hint svg:last-child{animation-delay:.2s}
 .hint:hover svg{animation-duration:.7s}

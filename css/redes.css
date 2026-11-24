@@ -12,7 +12,8 @@
   --panel: #f4f0e5;
   --shadow: rgba(15, 35, 26);
   --header-height: var(--nav-h);
-  --f-display: "RZ Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-display: "Raiza", sans-serif;
+  --f-text: "ConversacionSubterranea", sans-serif;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -22,6 +23,18 @@ html[data-theme="dark"] {
   --muted: rgba(244, 240, 229, .62);
   --panel: #0f231a;
   --shadow: rgba(15, 35, 26);
+}
+
+@font-face {
+  font-family: "ConversacionSubterranea";
+  src: url("../fonts/ConversacionSubterranea.woff2") format("woff2"),
+       url("../fonts/ConversacionSubterranea.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Raiza";
+  src: url("../fonts/RaizaBold.woff2") format("woff2"),
+       url("../fonts/RaizaBold.ttf") format("truetype");
 }
 
 * { box-sizing: border-box; }
@@ -163,6 +176,7 @@ html[data-theme="dark"] .search-box {
   margin-top: 5px;
   padding: 2px 4px;
   color: var(--ink);
+  font-family: var(--f-text);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   font-size: 10px;
   line-height: 1.2;
@@ -238,7 +252,8 @@ html[data-theme="dark"] .search-box {
 }
 .detail-panel h2, .gallery-content h2 {
   margin: 0 24px 10px 0;
-  font-family: "Adele Sans", "adele-sans", "Arial Black", sans-serif;
+  font-family: "Raiza", sans-serif;
+  text-transform:uppercase;
   font-size: 22px;
   line-height: 1.08;
 }

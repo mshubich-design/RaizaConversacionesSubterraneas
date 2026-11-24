@@ -1,22 +1,35 @@
 /* RAIZA · Contacto */
-@font-face{font-family:"RZ Display";font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/display-800.woff) format("woff")}
+/*@font-face{font-family:"RZ Display";font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/display-800.woff) format("woff")}
 @font-face{font-family:"RZ Display";font-weight:900;font-style:normal;font-display:swap;src:url(../fonts/display-900.woff) format("woff")}
 @font-face{font-family:"RZ Text";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/text-400.woff) format("woff")}
+*/
+
+@font-face {
+  font-family: "ConversacionSubterranea";
+  src: url("../fonts/ConversacionSubterranea.woff2") format("woff2"),
+       url("../fonts/ConversacionSubterranea.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Raiza";
+  src: url("../fonts/RaizaBold.woff2") format("woff2"),
+       url("../fonts/RaizaBold.ttf") format("truetype");
+}
 
 :root{--cream:#f4f0e5;--green:#738d66;--deep:#0e231a;--ink:var(--deep);--paper:var(--cream)}
 :root[data-theme="dark"]{--ink:var(--cream);--paper:var(--deep)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);transition:background-color .6s ease,color .6s ease}
-body{min-height:100vh;font-family:"RZ Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{min-height:100vh; font-family:"ConversacionSubterranea",sans-serif}
 
 .ct{width:100%;max-width:calc(1068 * var(--u));margin:0 auto}
 .ct-stage{position:relative;width:100%;height:calc(675 * var(--u))}
 
-.ct-title{position:absolute;left:calc(70 * var(--u));top:calc(62 * var(--u));margin:0;font-family:"RZ Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900;font-size:calc(124 * var(--u));line-height:1;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap}
+.ct-title{position:absolute;left:calc(70 * var(--u));top:calc(62 * var(--u));margin:0;font-family: "Raiza", sans-serif;font-weight:900;font-size:calc(124 * var(--u));line-height:1;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap}
 .ct-line{position:absolute;margin:0;border:0;height:max(1px,calc(1.3 * var(--u)));background:var(--ink)}
 .ct-line--1{left:calc(74 * var(--u));top:calc(205 * var(--u));width:calc(876 * var(--u))}
 .ct-line--2{left:calc(74 * var(--u));top:calc(280 * var(--u));width:calc(394 * var(--u))}
-.ct-sub{position:absolute;left:calc(72 * var(--u));top:calc(224 * var(--u));margin:0;font-family:"RZ Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:calc(20 * var(--u));letter-spacing:-.005em;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.ct-sub{position:absolute;left:calc(72 * var(--u));top:calc(224 * var(--u));margin:0;font-family: "Raiza",sans-serif;font-weight:800;font-size:calc(20 * var(--u));letter-spacing:-.005em;text-transform:uppercase;color:var(--green);white-space:nowrap}
 
 .ct-list{position:absolute;left:0;top:0;margin:0;padding:0;list-style:none}
 .ct-row{position:absolute;left:0;height:calc(34 * var(--u));width:calc(520 * var(--u))}
