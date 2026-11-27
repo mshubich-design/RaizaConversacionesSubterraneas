@@ -41,7 +41,7 @@ html[data-theme="dark"] {
 
 html, body { width: 100%; min-height: 100%; margin: 0; }
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -51,7 +51,7 @@ body {
 }
 
 .page-main {
-  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
   min-height: 0;
   position: relative;
   overflow: hidden;
@@ -348,6 +348,7 @@ html[data-theme="dark"] .search-box {
 }
 
 @media (max-width: 700px) {
+
   body { overflow: hidden; }
   .site-header { grid-template-columns: 52px minmax(0, 1fr) 88px; }
   .home-mark { padding: 8px 10px; }
@@ -399,6 +400,15 @@ html[data-theme="dark"] .search-box {
   border: 1px solid var(--cream);
   box-sizing: border-box;
 }
+
+.detail-panel {
+    left: 14px;
+    right: 14px;
+    width: auto;
+    bottom: calc(28px + env(safe-area-inset-bottom)); /* Separa la tarjeta de la barra de Android */
+    max-height: 55dvh; /* Limita el alto para que nunca choque con el buscador de arriba */
+    padding: 20px 20px 36px 20px; /* El 36px da espacio extra en la base interna antes de que termine el scroll */
+  }
 }
 
 @media (max-width: 390px) {
