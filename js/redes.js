@@ -406,4 +406,67 @@
   });
 
   start();
+
+    // Cerrar la tarjeta al tocar o hacer clic fuera de ella
+  document.addEventListener("pointerdown", (event) => {
+    // 1. Si la tarjeta no está abierta, no hacemos nada
+    if (!detailPanel || !detailPanel.classList.contains("open")) return;
+
+    // 2. Verificamos si el clic/toque fue dentro de la tarjeta o sobre un nodo
+    const clicEnTarjeta = detailPanel.contains(event.target);
+    const clicEnNodo = event.target.closest(".node-block");
+
+    // 3. Si tocó fuera de ambos, cerramos la tarjeta y devolvemos el nodo a su tamaño normal
+    if (!clicEnTarjeta && !clicEnNodo) {
+      const detailClose = document.getElementById("detailClose");
+      if (detailClose) {
+        detailClose.click(); // Ejecuta la limpieza que ya tienes configurada en tu botón ×
+      } else {
+        detailPanel.classList.remove("open");
+      }
+
+      if (nodeSelection) {
+        nodeSelection.classed("is-enlarged", false);
+      }
+    }
+  });
+
+    // Función centralizada para cerrar la tarjeta y restaurar la foto/nodo
+  function cerrarTarjeta() {
+    selectedId = null;
+
+    if (detailPanel) {
+      detailPanel.classList.remove("open");
+    }
+
+    // Quita el aumento de tamaño (.is-enlarged) y el borde verde (.is-selected)
+    if (nodeSelection) {
+      nodeSelection.classed("is-selected", false);
+      nodeSelection.classed("is-enlarged", false);
+    }
+
+    // Restaura el estado normal de las líneas de conexión si estaban resaltadas
+    if (linkSelection) {
+      linkSelection.classed("is-active", false).classed("is-dim", false);
+    }
+  }
+
+  // 1. Vincular al botón de cerrar (×)
+  const detailCloseBtn = document.getElementById("detailClose");
+  if (detailCloseBtn) {
+    detailCloseBtn.addEventListener("click", cerrarTarjeta);
+  }
+
+  // 2. Vincular al toque o clic fuera de la tarjeta
+  document.addEventListener("pointerdown", (event) => {
+    if (!detailPanel || !detailPanel.classList.contains("open")) return;
+
+    const clicEnTarjeta = detailPanel.contains(event.target);
+    const clicEnNodo = event.target.closest(".node-block");
+
+    if (!clicEnTarjeta && !clicEnNodo) {
+      cerrarTarjeta();
+    }
+  });
+
 })();
