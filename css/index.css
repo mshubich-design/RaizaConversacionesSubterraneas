@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .body{position:absolute;left:calc(37 * var(--u));top:calc(2023.4 * var(--u));font-family:var(--f-text);font-weight:400;font-size:calc(21 * var(--u));line-height:calc(27 * var(--u));letter-spacing:var(--ls-body,-.02em)}
 .body{width:calc(747 * var(--u));max-width:calc(747 * var(--u))}
 
-/* ───────── botón hongo + «CLICK FOR TOP» (vuelven arriba) ───────── */
+/* ───────── botón hongo + «CLICK PARA SUBIR» (vuelven arriba) ───────── */
 .hongo{position:absolute;z-index:4;left:calc(354 * var(--u));bottom:calc(52.3 * var(--u));width:calc(109 * var(--u));height:calc(106.2 * var(--u));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .hongo svg{display:block;width:100%;height:100%;overflow:visible}
 .hongo path{fill:var(--ink)}
