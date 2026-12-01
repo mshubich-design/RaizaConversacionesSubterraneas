@@ -298,6 +298,14 @@ html[data-theme="dark"] .search-box {
     position: relative;
 }
 
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+
+
 .node-image {
     transition: transform 0.25s ease;
 }
