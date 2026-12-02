@@ -355,7 +355,7 @@ p{
     p{
     font-family: var(--txt-body);
     font-size: var(--font-size-info);
-    line-height: 1.5;
+    line-height: 1.15;
     font-weight: 100;
     color: var(--color-claro);
     margin: 0;
